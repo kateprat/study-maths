@@ -1,0 +1,14 @@
+import {tx,nf,poly,sh,deg,ri,pick,sl,val,watch,plane} from '../core.js';
+
+export const widget=el=>{el.innerHTML=`<div class="eq" id="eq"></div><div class="fig"><svg id="sv"></svg></div><div class="ctl">${sl("a",tx("Streckung a","Stretch a"),-2,2,.5,1)}${sl("u",tx("Verschiebung u (x)","Shift u (x)"),-4,4,1,1)}${sl("v",tx("Verschiebung v (y)","Shift v (y)"),-4,4,1,-2)}</div>`;
+  const sv=el.querySelector("#sv"),d=()=>{const a=val(el,"a"),u=val(el,"u"),v=val(el,"v");
+    const A=a===1?"":a===-1?"−":nf(a),shape=a>0?tx("nach oben offen","opens upward"):tx("nach unten offen","opens downward"),wid=Math.abs(a)>1?tx(", schmaler",", narrower"):Math.abs(a)<1?tx(", breiter",", wider"):"";
+    el.querySelector("#eq").innerHTML=a?`y = ${A}${sh(u,"x")}² ${v<0?"− "+nf(-v):v>0?"+ "+nf(v):""}<small>${tx("ausmultipliziert","expanded")}: y = ${poly([[a,"x²"],[-2*a*u,"x"],[a*u*u+v,""]])} · ${shape}${wid}</small>`:`y = ${nf(v)}<small>${tx("a = 0: keine Parabel mehr, sondern eine Gerade","a = 0: no longer a parabola, but a line")}</small>`;
+    plane(sv,[-6,6],[-5,5],h=>`<line x1="${h.X(u)}" y1="0" x2="${h.X(u)}" y2="${h.H}" stroke="var(--red)" stroke-dasharray="5 5"/>`+h.curve(x=>a*x*x,"var(--line)",2)+h.curve(x=>a*(x-u)**2+v)+h.pt(u,v,`S(${nf(u)}|${nf(v)})`,"var(--red)",10,a>=0?22:-12))};
+  el.addEventListener("input",d);watch(sv,d)};
+
+export const gen=()=>{const u=ri(-4,4)||2,v=ri(-5,5),b=-2*u,c=u*u+v;
+  return{q:`y = ${poly([[1,"x²"],[b,"x"],[c,""]])}. `+tx("Bestimme den Scheitelpunkt S(u|v).","Find the vertex S(u|v)."),f:[["u",u],["v",v]],s:[tx("Halbiere b","Halve b")+`: ${nf(b)} / 2 = ${nf(b/2)}, `+tx("quadriert","squared")+`: ${nf(b*b/4)}`,`y = x² ${b<0?"−":"+"} ${nf(Math.abs(b))}x + ${nf(b*b/4)} − ${nf(b*b/4)} ${c<0?"−":"+"} ${nf(Math.abs(c))}`,`y = ${sh(u,"x")}² ${v<0?"− "+nf(-v):"+ "+nf(v)}`,tx(`Scheitel S(${nf(u)}|${nf(v)}). Das Vorzeichen von u ist umgekehrt zur Klammer!`,`Vertex S(${nf(u)}|${nf(v)}). The sign of u is the opposite of the one in the bracket!`)]}};
+
+export const text={de:["Jede Parabel ist die Normalparabel y = x², verschoben und gestreckt. Die Scheitelform y = a(x − u)² + v zeigt direkt den Scheitel S(u|v).",["a > 0: nach oben offen, a < 0: nach unten. |a| > 1 macht sie schmaler, |a| < 1 breiter.","(x − 3)² verschiebt nach rechts, (x + 3)² nach links. v verschiebt nach oben oder unten.","Von y = x² + bx + c zur Scheitelform: quadratisch ergänzen mit (b/2)²."],"u mit falschem Vorzeichen ablesen: y = (x + 2)² − 1 hat den Scheitel S(−2|−1), nicht S(2|−1)."],
+ en:["Every parabola is the standard parabola y = x², shifted and stretched. The vertex form y = a(x − u)² + v shows the vertex S(u|v) directly.",["a > 0: opens upward, a < 0: downward. |a| > 1 makes it narrower, |a| < 1 wider.","(x − 3)² shifts right, (x + 3)² shifts left. v shifts up or down.","From y = x² + bx + c to vertex form: complete the square with (b/2)²."],"Reading u with the wrong sign: y = (x + 2)² − 1 has its vertex at S(−2|−1), not S(2|−1)."]};
