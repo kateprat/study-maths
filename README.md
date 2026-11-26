@@ -5,6 +5,7 @@ A study web app for maths at Swiss Gymnasien (St. Gallen, Zurich, IB Analysis & 
 - **Lernpfad**: pick curriculum and school year, see the topics in prerequisite order, plus extras other schools teach that year.
 - **Interactive lessons** with endless practice and step-by-step solutions: lineare Funktion, Scheitelform, quadratische Gleichungen, Quadriken, rechtwinkliges Dreieck, Einheitskreis, Cosinussatz.
 - **Lücke finden**: checks the prerequisites of a topic one by one to find the earliest real gap.
+- German by default with an English switch; light/dark theme follows the system, with a manual override.
 - Progress is stored only in the student's browser.
 
 ## Structure
