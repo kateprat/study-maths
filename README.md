@@ -1,0 +1,23 @@
+# Gymi Mathe (study-maths)
+
+A study web app for maths at Swiss Gymnasien (St. Gallen, Zurich, IB Analysis & Approaches). Works on laptop and phone.
+
+- **Lernpfad**: pick curriculum and school year, see the topics in prerequisite order, plus extras other schools teach that year.
+- **Interactive lessons** with endless practice and step-by-step solutions: lineare Funktion, Scheitelform, quadratische Gleichungen, Quadriken, rechtwinkliges Dreieck, Einheitskreis, Cosinussatz.
+- **Lücke finden**: checks the prerequisites of a topic one by one to find the earliest real gap.
+- Progress is stored only in the student's browser.
+
+## Structure
+
+- `public/index.html`: the whole app (HTML, CSS, JS in one file, no build step)
+- `wrangler.jsonc`: Cloudflare Worker serving `public/` as static assets
+
+## Deploy
+
+Connect the repo in Cloudflare (Workers & Pages → Create → Import a repository). Every push to `main` deploys.
+
+## Sources
+
+Topic map based on the Lehrplan Gymnasium Kanton St. Gallen (Mathematik), the Lehrplan MNG Rämibühl Zürich, and the IB Mathematics: Analysis & Approaches subject brief. Explanations and exercises are original, not taken from school scripts.
+
+Built with help from Claude (Anthropic).
